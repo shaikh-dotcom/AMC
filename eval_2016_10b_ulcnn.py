@@ -70,7 +70,6 @@ for (mod, snr), signals in data_10b.items():
         continue
 
     for sig in signals:
-
         X_list.append(sig)
         y_list.append(mod_to_idx[mod])
         snr_list.append(snr)
@@ -97,8 +96,10 @@ print(
 
 
 # ============================================================
-# Load faithful ULCNN
+# Load ULCNN checkpoint (UPDATED)
 # ============================================================
+
+ckpt_path = "ulcnn_pat20_clean_snr.pt"
 
 model = ULCNN(
     num_classes=len(mods_train),
@@ -107,11 +108,11 @@ model = ULCNN(
     kernel_size=5
 ).to(device)
 
-
 model.load_state_dict(
     torch.load(
-        "ulcnn_faithful_best.pt",
-        weights_only=True
+        ckpt_path,
+        weights_only=True,
+        map_location=device
     )
 )
 
@@ -129,7 +130,7 @@ print(
     f"{params:,}"
 )
 
-print("Loaded: ulcnn_faithful_best.pt\n")
+print(f"Loaded: {ckpt_path}\n")
 
 
 # ============================================================
@@ -180,23 +181,15 @@ with torch.no_grad():
         # ----------------------------------------------------
 
         logits_masked = logits.clone()
-
         logits_masked[:, amssb_idx] = float("-inf")
-
         preds_r = logits_masked.argmax(dim=1)
 
         # ----------------------------------------------------
         # Overall accuracy
         # ----------------------------------------------------
 
-        correct_u += (
-            preds_u == y_batch
-        ).sum().item()
-
-        correct_r += (
-            preds_r == y_batch
-        ).sum().item()
-
+        correct_u += (preds_u == y_batch).sum().item()
+        correct_r += (preds_r == y_batch).sum().item()
         total += y_batch.size(0)
 
         # ----------------------------------------------------
@@ -204,24 +197,14 @@ with torch.no_grad():
         # ----------------------------------------------------
 
         start = i * 256
-
-        batch_snrs = snr_10b[
-            start:start + y_batch.size(0)
-        ]
+        batch_snrs = snr_10b[start:start + y_batch.size(0)]
 
         for j, snr in enumerate(batch_snrs):
-
             snr = int(snr)
-
-            snr_total[snr] = (
-                snr_total.get(snr, 0) + 1
-            )
+            snr_total[snr] = snr_total.get(snr, 0) + 1
 
             if preds_r[j].item() == y_batch[j].item():
-
-                snr_correct_r[snr] = (
-                    snr_correct_r.get(snr, 0) + 1
-                )
+                snr_correct_r[snr] = snr_correct_r.get(snr, 0) + 1
 
 
 # ============================================================
@@ -230,7 +213,6 @@ with torch.no_grad():
 
 acc_u = 100.0 * correct_u / total
 acc_r = 100.0 * correct_r / total
-
 gap = acc_r - acc_u
 
 
@@ -238,20 +220,9 @@ print("============================================================")
 print("ULCNN 2016.10b TEST")
 print("============================================================")
 
-print(
-    f"Unrestricted accuracy:               "
-    f"{acc_u:.2f}%"
-)
-
-print(
-    f"Restricted (AM-SSB masked) accuracy: "
-    f"{acc_r:.2f}%"
-)
-
-print(
-    f"AM-SSB attractor gap:                "
-    f"{gap:.2f} points"
-)
+print(f"Unrestricted accuracy:               {acc_u:.2f}%")
+print(f"Restricted (AM-SSB masked) accuracy: {acc_r:.2f}%")
+print(f"AM-SSB attractor gap:                {gap:.2f} points")
 
 
 # ============================================================
@@ -261,26 +232,17 @@ print(
 print("\nRestricted accuracy per SNR:")
 
 for snr in sorted(snr_total.keys()):
-
-    acc = (
-        100.0
-        * snr_correct_r.get(snr, 0)
-        / snr_total[snr]
-    )
-
-    print(
-        f"SNR {snr:4d} dB: {acc:.2f}%"
-    )
+    acc = 100.0 * snr_correct_r.get(snr, 0) / snr_total[snr]
+    print(f"SNR {snr:4d} dB: {acc:.2f}%")
 
 
 # ============================================================
 # Comparison with in-domain result
 # ============================================================
 
-IN_DOMAIN_CLEAN = 60.13
+IN_DOMAIN_CLEAN = 58.70
 
 print("\n--- For comparison ---")
-
 print(
     f"ULCNN: restricted {acc_r:.2f}%, "
     f"in-domain clean {IN_DOMAIN_CLEAN:.2f}% "

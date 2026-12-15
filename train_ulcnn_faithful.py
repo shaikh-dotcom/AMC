@@ -100,7 +100,7 @@ def evaluate_val(loader):
 
 num_epochs = 100
 best_band_loss = float('inf')
-EARLY_STOP_PATIENCE = 35
+EARLY_STOP_PATIENCE = 20
 epochs_without_improvement = 0
 
 for epoch in range(num_epochs):
@@ -122,7 +122,7 @@ for epoch in range(num_epochs):
 
     if band_loss < best_band_loss:
         best_band_loss = band_loss
-        torch.save(model.state_dict(), 'ulcnn_faithful_best.pt')
+        torch.save(model.state_dict(), 'ulcnn_pat20_clean_snr.pt')
         marker = " (best-band)"
         epochs_without_improvement = 0
     else:
@@ -138,7 +138,7 @@ for epoch in range(num_epochs):
               f"stopping early at epoch {epoch+1}.")
         break
 
-model.load_state_dict(torch.load('ulcnn_faithful_best.pt', weights_only=True))
+model.load_state_dict(torch.load('ulcnn_pat20_clean_snr.pt', weights_only=True))
 model.eval()
 correct, total = 0, 0
 with torch.no_grad():

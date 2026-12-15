@@ -13,15 +13,10 @@ print(f"Using device: {device}\n")
 # =========================================================
 # Load domain-shift test sets
 # =========================================================
-data = torch.load(
-    "shifted_test_sets.pt",
-    weights_only=False
-)
-
+data = torch.load("shifted_test_sets.pt", weights_only=False)
 conditions = data["conditions"]
 y_test = data["y_test"]
 mods = data["mods"]
-
 
 print("Available test conditions:")
 for name, X in conditions.items():
@@ -40,31 +35,29 @@ model = ULCNN(
 
 
 # =========================================================
-# Load trained ULCNN checkpoint
+# Load trained ULCNN checkpoint (NEW FILE)
 # =========================================================
+ckpt_path = "ulcnn_pat20_clean_snr.pt"
+
 model.load_state_dict(
     torch.load(
-        "ulcnn_faithful_best.pt",
-        weights_only=True
+        ckpt_path,
+        weights_only=True,
+        map_location=device
     )
 )
 
 model.eval()
 
-
-num_params = sum(
-    p.numel() for p in model.parameters()
-)
-
+num_params = sum(p.numel() for p in model.parameters())
 print(f"\nULCNN parameters: {num_params:,}")
-print("Loaded: ulcnn_faithful_best.pt\n")
+print(f"Loaded: {ckpt_path}\n")
 
 
 # =========================================================
 # Evaluate one condition
 # =========================================================
 def evaluate_condition(X, y):
-
     loader = DataLoader(
         TensorDataset(X, y),
         batch_size=256,
@@ -75,25 +68,17 @@ def evaluate_condition(X, y):
     total = 0
 
     with torch.no_grad():
-
         for X_batch, y_batch in loader:
-
             X_batch = X_batch.to(device)
             y_batch = y_batch.to(device)
 
             outputs = model(X_batch)
-
             predictions = outputs.argmax(dim=1)
 
-            correct += (
-                predictions == y_batch
-            ).sum().item()
-
+            correct += (predictions == y_batch).sum().item()
             total += y_batch.size(0)
 
-    accuracy = 100.0 * correct / total
-
-    return accuracy
+    return 100.0 * correct / total
 
 
 # =========================================================
@@ -106,18 +91,9 @@ print("=" * 60)
 results = {}
 
 for name, X in conditions.items():
-
-    accuracy = evaluate_condition(
-        X,
-        y_test
-    )
-
+    accuracy = evaluate_condition(X, y_test)
     results[name] = accuracy
-
-    print(
-        f"{name:15s}: "
-        f"{accuracy:.2f}%"
-    )
+    print(f"{name:15s}: {accuracy:.2f}%")
 
 
 # =========================================================
@@ -130,18 +106,8 @@ print("=" * 60)
 clean_acc = results["clean"]
 
 for name, accuracy in results.items():
-
     if name == "clean":
-        print(
-            f"{name:15s} "
-            f"{accuracy:.2f}%"
-        )
-
+        print(f"{name:15s} {accuracy:.2f}%")
     else:
         drop = clean_acc - accuracy
-
-        print(
-            f"{name:15s} "
-            f"{accuracy:.2f}% "
-            f"(drop {drop:.2f} pp)"
-        )
+        print(f"{name:15s} {accuracy:.2f}% (drop {drop:.2f} pp)")

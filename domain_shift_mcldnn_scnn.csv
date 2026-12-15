@@ -1,0 +1,7 @@
+Condition,MCLDNN Accuracy (%),MCLDNN Drop (pp),SCNN Accuracy (%),SCNN Drop (pp)
+clean,61.27,0.00,55.60,0.00
+rician_K10,53.99,7.27,43.43,12.17
+rician_K3,47.03,14.23,36.80,18.80
+rician_K1,41.81,19.45,31.89,23.71
+rayleigh_K0,39.61,21.65,30.35,25.25
+cfo,43.39,17.87,49.06,6.54

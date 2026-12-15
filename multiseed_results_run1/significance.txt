@@ -1,0 +1,20 @@
+
+=== Metric: clean_acc ===
+rolanet vs cspmnet  (n=5 paired seeds, mean diff=-0.866):
+  paired t-test:      t=-0.929, p=0.4053
+  Wilcoxon signed-rank: W=5.000, p=0.6250
+  NOT statistically distinguishable at alpha=0.05
+rolanet vs mcldnn  (n=5 paired seeds, mean diff=+1.420):
+  paired t-test:      t=1.449, p=0.2210
+  Wilcoxon signed-rank: W=3.000, p=0.3125
+  NOT statistically distinguishable at alpha=0.05
+
+=== Metric: avg_drop ===
+rolanet vs cspmnet  (n=5 paired seeds, mean diff=-0.383):
+  paired t-test:      t=-0.393, p=0.7141
+  Wilcoxon signed-rank: W=5.000, p=0.6250
+  NOT statistically distinguishable at alpha=0.05
+rolanet vs mcldnn  (n=5 paired seeds, mean diff=+1.847):
+  paired t-test:      t=2.797, p=0.0490
+  Wilcoxon signed-rank: W=1.000, p=0.1250
+  SIGNIFICANT at alpha=0.05

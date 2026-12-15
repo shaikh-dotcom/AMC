@@ -586,7 +586,7 @@ Available test conditions:
   cfo         : (44000, 2, 128)
 
 ULCNN parameters: 9,287
-Loaded: ulcnn_faithful_best.pt
+Loaded: ulcnn_pat20_clean_snr.pt
 
 ============================================================
 ULCNN DOMAIN-SHIFT TEST

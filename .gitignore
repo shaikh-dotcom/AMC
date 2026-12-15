@@ -3,3 +3,21 @@ __pycache__/
 *.pkl
 *.dat
 *.pt
+# Generated graphs
+/Graph/
+# Model checkpoints
+*.pth
+*.ckpt
+# Ignore images everywhere in the project
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+*.tif
+*.tiff
+*.svg
+*.ico
+*.avif
+*.heic
