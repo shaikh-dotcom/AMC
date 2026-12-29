@@ -1,0 +1,162 @@
+{
+  "1": {
+    "realbn": {
+      "clean_acc": 57.65,
+      "shift": {
+        "clean": 57.65,
+        "rician_K10": 48.07954545454545,
+        "rician_K3": 41.24318181818182,
+        "rician_K1": 36.038636363636364,
+        "rayleigh_K0": 33.70454545454545,
+        "cfo": 50.654545454545456
+      },
+      "avg_drop": 13.088257575757575,
+      "epochs_trained": 23,
+      "checkpoint": "ablation_results\\checkpoints\\realbn_seed1.pt",
+      "params": 23963
+    },
+    "nolags": {
+      "clean_acc": 62.01590909090909,
+      "shift": {
+        "clean": 62.01590909090909,
+        "rician_K10": 48.41136363636364,
+        "rician_K3": 39.788636363636364,
+        "rician_K1": 34.27272727272727,
+        "rayleigh_K0": 32.47727272727273,
+        "cfo": 50.288636363636364
+      },
+      "avg_drop": 17.473484848484848,
+      "epochs_trained": 37,
+      "checkpoint": "ablation_results\\checkpoints\\nolags_seed1.pt",
+      "params": 20899
+    }
+  },
+  "2": {
+    "realbn": {
+      "clean_acc": 61.05909090909091,
+      "shift": {
+        "clean": 61.05909090909091,
+        "rician_K10": 50.70909090909091,
+        "rician_K3": 44.127272727272725,
+        "rician_K1": 39.24545454545454,
+        "rayleigh_K0": 37.138636363636365,
+        "cfo": 49.52045454545455
+      },
+      "avg_drop": 14.092424242424244,
+      "epochs_trained": 24,
+      "checkpoint": "ablation_results\\checkpoints\\realbn_seed2.pt",
+      "params": 23963
+    },
+    "nolags": {
+      "clean_acc": 61.56363636363636,
+      "shift": {
+        "clean": 61.56363636363636,
+        "rician_K10": 51.94318181818182,
+        "rician_K3": 43.91136363636364,
+        "rician_K1": 38.725,
+        "rayleigh_K0": 36.413636363636364,
+        "cfo": 51.513636363636365
+      },
+      "avg_drop": 14.218560606060604,
+      "epochs_trained": 27,
+      "checkpoint": "ablation_results\\checkpoints\\nolags_seed2.pt",
+      "params": 20899
+    }
+  },
+  "3": {
+    "realbn": {
+      "clean_acc": 61.34090909090909,
+      "shift": {
+        "clean": 61.34090909090909,
+        "rician_K10": 48.90681818181818,
+        "rician_K3": 41.143181818181816,
+        "rician_K1": 35.76590909090909,
+        "rayleigh_K0": 33.622727272727275,
+        "cfo": 49.75909090909091
+      },
+      "avg_drop": 16.251136363636366,
+      "epochs_trained": 25,
+      "checkpoint": "ablation_results\\checkpoints\\realbn_seed3.pt",
+      "params": 23963
+    },
+    "nolags": {
+      "clean_acc": 61.23409090909091,
+      "shift": {
+        "clean": 61.23409090909091,
+        "rician_K10": 50.402272727272724,
+        "rician_K3": 43.71363636363636,
+        "rician_K1": 38.425,
+        "rayleigh_K0": 36.518181818181816,
+        "cfo": 50.402272727272724
+      },
+      "avg_drop": 14.451515151515153,
+      "epochs_trained": 25,
+      "checkpoint": "ablation_results\\checkpoints\\nolags_seed3.pt",
+      "params": 20899
+    }
+  },
+  "4": {
+    "realbn": {
+      "clean_acc": 61.127272727272725,
+      "shift": {
+        "clean": 61.127272727272725,
+        "rician_K10": 51.30681818181818,
+        "rician_K3": 43.53636363636364,
+        "rician_K1": 37.913636363636364,
+        "rayleigh_K0": 35.79318181818182,
+        "cfo": 48.65
+      },
+      "avg_drop": 14.739393939393937,
+      "epochs_trained": 24,
+      "checkpoint": "ablation_results\\checkpoints\\realbn_seed4.pt",
+      "params": 23963
+    },
+    "nolags": {
+      "clean_acc": 60.30909090909091,
+      "shift": {
+        "clean": 60.30909090909091,
+        "rician_K10": 48.1,
+        "rician_K3": 40.39772727272727,
+        "rician_K1": 35.29772727272727,
+        "rayleigh_K0": 33.57272727272727,
+        "cfo": 50.768181818181816
+      },
+      "avg_drop": 15.568181818181822,
+      "epochs_trained": 24,
+      "checkpoint": "ablation_results\\checkpoints\\nolags_seed4.pt",
+      "params": 20899
+    }
+  },
+  "5": {
+    "realbn": {
+      "clean_acc": 57.24545454545454,
+      "shift": {
+        "clean": 57.24545454545454,
+        "rician_K10": 50.69772727272727,
+        "rician_K3": 44.15,
+        "rician_K1": 39.36818181818182,
+        "rayleigh_K0": 37.33181818181818,
+        "cfo": 47.90681818181818
+      },
+      "avg_drop": 11.128787878787877,
+      "epochs_trained": 23,
+      "checkpoint": "ablation_results\\checkpoints\\realbn_seed5.pt",
+      "params": 23963
+    },
+    "nolags": {
+      "clean_acc": 57.56363636363636,
+      "shift": {
+        "clean": 57.56363636363636,
+        "rician_K10": 51.97727272727273,
+        "rician_K3": 46.26136363636363,
+        "rician_K1": 41.695454545454545,
+        "rayleigh_K0": 39.731818181818184,
+        "cfo": 49.18636363636364
+      },
+      "avg_drop": 9.827651515151514,
+      "epochs_trained": 23,
+      "checkpoint": "ablation_results\\checkpoints\\nolags_seed5.pt",
+      "params": 20899
+    }
+  }
+}
