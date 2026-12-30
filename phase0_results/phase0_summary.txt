@@ -1,0 +1,169 @@
+Phase 0 diagnostics | 30 checkpoints | 44000 test frames | seeds [1, 2, 3, 4, 5]
+================================================================================
+
+[p1] Rician K=10: accuracy DROP vs clean in pp, all SNRs (mean±std over seeds)
+model          full      phase       gain
+-----------------------------------------
+RoLA-Net   10.1±1.3    0.0±0.1   10.2±1.3
+CSPMNet    10.0±1.8    0.0±0.0   10.0±1.8
+MCLDNN      6.5±1.5    0.4±0.1    6.0±1.6
+ULCNN       9.5±1.0    0.6±0.5    8.9±1.0
+LWAMCNet   10.2±2.7    0.3±0.2    9.8±2.7
+SCNN       12.4±0.8    0.5±0.2   12.1±0.8
+
+[p1] Rician K=3: accuracy DROP vs clean in pp, all SNRs (mean±std over seeds)
+model          full      phase       gain
+-----------------------------------------
+RoLA-Net   17.5±1.1    0.0±0.1   17.6±1.0
+CSPMNet    17.6±2.7    0.0±0.1   17.6±2.7
+MCLDNN     12.8±1.9    0.4±0.1   12.2±2.0
+ULCNN      15.7±1.8    0.6±0.4   15.1±1.9
+LWAMCNet   17.5±3.2    0.3±0.1   17.2±3.2
+SCNN       18.9±0.9    0.5±0.2   18.7±0.9
+
+[p1] Rician K=1: accuracy DROP vs clean in pp, all SNRs (mean±std over seeds)
+model          full      phase       gain
+-----------------------------------------
+RoLA-Net   22.9±1.0    0.0±0.1   22.9±1.1
+CSPMNet    23.0±3.0    0.0±0.0   23.0±2.9
+MCLDNN     17.8±2.1    0.3±0.1   17.1±2.1
+ULCNN      20.2±2.5    0.7±0.5   19.4±2.7
+LWAMCNet   22.6±3.1    0.4±0.1   22.2±3.1
+SCNN       23.3±1.0    0.4±0.2   23.1±1.0
+
+[p1] Rayleigh: accuracy DROP vs clean in pp, all SNRs (mean±std over seeds)
+model          full      phase       gain
+-----------------------------------------
+RoLA-Net   25.0±1.1    0.0±0.1   25.0±1.1
+CSPMNet    25.4±3.4    0.0±0.1   25.3±3.3
+MCLDNN     19.8±2.0    0.3±0.1   19.0±2.0
+ULCNN      21.7±2.7    0.7±0.4   21.0±2.8
+LWAMCNet   24.4±3.1    0.4±0.1   24.1±2.8
+SCNN       24.8±0.9    0.5±0.3   24.7±0.9
+
+[p1] Rician K=10: accuracy DROP vs clean in pp, SNR >= 0 dB only (mean±std over seeds)
+model          full      phase       gain
+-----------------------------------------
+RoLA-Net   17.3±2.6   -0.0±0.1   17.3±2.7
+CSPMNet    16.7±2.9   -0.0±0.0   16.7±2.8
+MCLDNN      8.6±3.0    0.2±0.1    8.4±3.1
+ULCNN      16.0±1.8    0.6±0.6   15.5±1.7
+LWAMCNet   17.2±5.4    0.3±0.2   16.8±5.2
+SCNN       20.0±1.4    0.7±0.4   19.5±1.6
+
+[p1] Rician K=3: accuracy DROP vs clean in pp, SNR >= 0 dB only (mean±std over seeds)
+model          full      phase       gain
+-----------------------------------------
+RoLA-Net   29.2±1.9   -0.1±0.1   29.2±1.8
+CSPMNet    28.6±4.3    0.0±0.1   28.7±4.2
+MCLDNN     18.0±3.7    0.2±0.1   17.4±3.8
+ULCNN      26.1±2.9    0.5±0.5   25.5±3.0
+LWAMCNet   28.9±6.3    0.4±0.1   28.6±6.1
+SCNN       30.2±1.7    0.7±0.4   29.9±1.6
+
+[p1] Rician K=1: accuracy DROP vs clean in pp, SNR >= 0 dB only (mean±std over seeds)
+model          full      phase       gain
+-----------------------------------------
+RoLA-Net   37.6±1.5   -0.1±0.1   37.6±1.6
+CSPMNet    37.0±4.9    0.0±0.1   37.0±4.8
+MCLDNN     25.4±4.1    0.1±0.1   24.7±4.0
+ULCNN      33.0±4.2    0.6±0.5   32.2±4.4
+LWAMCNet   36.7±6.0    0.4±0.3   36.3±6.0
+SCNN       36.9±1.9    0.6±0.3   36.7±1.9
+
+[p1] Rayleigh: accuracy DROP vs clean in pp, SNR >= 0 dB only (mean±std over seeds)
+model          full      phase       gain
+-----------------------------------------
+RoLA-Net   41.0±1.8   -0.1±0.0   41.1±1.8
+CSPMNet    40.8±5.6   -0.0±0.1   40.8±5.5
+MCLDNN     28.6±3.8    0.1±0.2   27.8±3.7
+ULCNN      35.4±4.5    0.7±0.6   34.7±4.5
+LWAMCNet   39.6±5.9    0.4±0.2   39.3±5.5
+SCNN       39.4±1.8    0.7±0.5   39.3±1.7
+
+[p2] accuracy (%) under a fixed rotation; 'worst' = lowest seed-mean over angles, 'mean' = average over all angles
+model             0         45         90        180      worst       mean
+--------------------------------------------------------------------------
+RoLA-Net   61.1±0.4   61.0±0.4   61.0±0.4   61.0±0.4    61.0@90       61.1
+CSPMNet    61.9±2.3   61.9±2.3   61.9±2.3   61.8±2.4   61.8@165       61.9
+MCLDNN     59.7±2.2   59.1±2.2   59.1±2.3   59.2±2.3   58.7@120       59.3
+ULCNN      58.4±3.2   57.8±3.3   58.0±3.5   57.8±3.3   57.3@135       57.7
+LWAMCNet   61.0±0.7   60.9±0.8   60.8±0.8   60.4±0.8   60.3@150       60.6
+SCNN       53.5±1.3   52.8±1.5   53.4±1.4   53.3±1.7   52.4@135       53.1
+
+      (training used only 0/90/180/270 deg)
+
+[p3] accuracy (%) vs gain in dB
+model           -20        -15        -10         -6         -3          0          3          6         10
+-----------------------------------------------------------------------------------------------------------
+RoLA-Net        8.0        9.1       13.9       20.5       33.1       61.1       37.8       24.5       19.7
+CSPMNet         9.1        9.1       11.5       18.3       31.5       61.9       43.8       27.4       23.1
+MCLDNN         11.7       14.1       16.5       36.0       49.3       59.7       35.3       19.2       13.1
+ULCNN          10.2       13.0       22.9       30.1       39.5       58.4       30.8       20.1       15.1
+LWAMCNet       10.1       13.1       18.4       24.5       43.1       61.0       28.2       19.4       16.3
+SCNN            9.1        9.2       13.5       20.5       33.3       53.5       18.8       15.0       11.6
+
+[p4] accuracy (%) vs |CFO| in cycles/sample
+model             0     0.0005      0.001     0.0025      0.005     0.0075       0.01      0.015       0.02
+-----------------------------------------------------------------------------------------------------------
+RoLA-Net       61.1       61.0       60.6       59.0       52.5       41.0       34.1       27.4       23.4
+CSPMNet        61.9       61.7       61.3       59.5       51.7       38.8       31.6       25.3       23.0
+MCLDNN         59.7       59.0       57.5       44.7       39.5       33.8       29.2       23.5       21.1
+ULCNN          58.4       56.6       53.4       39.6       36.2       34.4       32.2       25.4       21.9
+LWAMCNet       61.0       60.8       60.1       58.6       53.9       45.0       35.6       25.4       21.8
+SCNN           53.5       53.5       53.3       52.4       49.7       43.9       35.9       25.0       20.8
+
+[p5] change in accuracy from test-time BN re-estimation, pp (adapted - baseline, cross-fitted halves, mean±std over seeds)
+model           clean   rician_K10    rician_K3    rician_K1  rayleigh_K0          cfo
+--------------------------------------------------------------------------------------
+RoLA-Net     -0.9±0.4      3.8±0.6      4.8±1.3      4.7±2.6      4.1±3.2      4.1±1.4
+CSPMNet      -0.1±0.1      3.3±1.2      5.1±1.4      5.7±1.2      5.3±1.4      2.4±0.4
+MCLDNN       -0.1±0.5      1.0±0.7      0.8±0.6      0.7±0.6      0.6±0.5      1.5±0.8
+ULCNN         0.6±2.2      4.7±2.0      5.6±2.1      5.7±2.4      5.4±2.4      4.7±2.0
+LWAMCNet     -0.1±0.7      4.0±1.4      4.8±1.2      5.0±1.3      4.6±1.6      3.1±1.4
+SCNN         -0.6±0.4      0.0±0.4     -0.1±0.5     -0.3±0.7     -0.6±0.8      0.5±0.4
+
+      'clean' column = control: adaptation alone, no shift.
+
+[p6] RoLA-Net per-class accuracy (%), mean over seeds
+class           clean  Rician K=10   Rician K=3   Rician K=1     Rayleigh          CFO
+--------------------------------------------------------------------------------------
+8PSK             55.9         31.8         23.5         19.6         18.8         51.4
+AM-DSB           65.3         60.0         53.7         49.1         47.8         18.7
+AM-SSB           90.0         84.4         78.0         71.5         69.3         90.2
+BPSK             61.4         48.3         35.7         29.5         26.7         42.0
+CPFSK            65.4         52.1         39.5         31.4         28.7         60.5
+GFSK             64.4         48.8         40.0         31.9         27.7         45.3
+PAM4             69.0         67.4         60.9         54.7         51.9         51.0
+QAM16            51.6         30.2         22.4         17.3         16.1         46.0
+QAM64            70.0         72.6         69.1         64.4         61.5         69.8
+QPSK             54.8         38.6         29.6         24.5         23.1         30.6
+WBFM             24.0         25.9         26.6         25.8         25.4         47.6
+
+      most common errors under Rayleigh (true -> predicted, % of true class): QAM16->QAM64 43%; WBFM->AM-DSB 36%; BPSK->PAM4 25%; 8PSK->AM-SSB 24%; 8PSK->QAM64 24%
+
+      most common errors under CFO (true -> predicted, % of true class): AM-DSB->WBFM 45%; 8PSK->AM-SSB 29%; BPSK->AM-SSB 29%; QPSK->AM-SSB 29%; CPFSK->AM-SSB 28%
+
+      per-class numbers for every model: phase0_per_class.csv
+
+[p7] accuracy (%) with a blind test-time correction (none = unmodified input)
+model / condition          none         rms      phase4  rms+phase4
+-------------------------------------------------------------------
+RoLA-Net / clean       61.1±0.4    60.9±0.3    61.1±0.4    60.9±0.3
+RoLA-Net / Rayleigh    36.1±1.3    60.9±0.3    36.1±1.3    60.9±0.3
+RoLA-Net / CFO         50.3±0.8    49.3±1.3    50.3±0.8    49.3±1.3
+CSPMNet / clean        61.9±2.3    61.8±2.4    61.9±2.3    61.8±2.4
+CSPMNet / Rayleigh     36.6±2.0    61.7±2.3    36.6±2.0    61.7±2.4
+CSPMNet / CFO          49.3±1.8    48.9±2.0    49.3±1.8    48.8±2.0
+MCLDNN / clean         59.7±2.2    58.8±2.3    59.4±2.2    58.5±2.2
+MCLDNN / Rayleigh      39.9±1.6    58.5±2.3    40.2±1.6    58.4±2.2
+MCLDNN / CFO           41.2±1.8    38.6±2.4    41.3±1.8    38.7±2.4
+ULCNN / clean          58.4±3.2    58.6±2.7    57.9±3.4    58.3±2.6
+ULCNN / Rayleigh       36.7±1.9    58.0±2.6    37.1±2.5    57.9±2.8
+ULCNN / CFO            39.0±2.9    38.6±2.2    39.1±3.1    38.8±2.3
+LWAMCNet / clean       61.0±0.7    60.6±0.7    60.7±0.8    60.2±0.9
+LWAMCNet / Rayleigh    36.6±3.1    60.2±0.7    36.5±3.1    60.0±1.0
+LWAMCNet / CFO         51.6±1.4    49.7±1.5    51.7±1.5    49.9±1.4
+SCNN / clean           53.5±1.3    52.3±1.4    52.6±1.5    51.2±1.3
+SCNN / Rayleigh        28.7±1.0    51.8±1.6    28.5±1.1    51.0±1.7
+SCNN / CFO             47.9±0.7    45.5±1.3    47.7±0.9    45.5±1.3
